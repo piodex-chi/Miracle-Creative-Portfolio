@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Okoro Miracle Chidera — AI Creative Director, Visual Storyteller and Video Editor creating premium AI visuals, cinematic video and commercial content.">
+  <meta name="theme-color" content="#090909">
+  <title>Okoro Miracle Chidera — AI Creative Director</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#090909;
+      --surface:#101010;
+      --surface-2:#151515;
+      --surface-3:#1b1b1b;
+      --text:#f5f3ee;
+      --muted:#a5a29b;
+      --dim:#6c6962;
+      --gold:#d4a853;
+      --gold-light:#e7c477;
+      --line:#292929;
+      --max:1240px;
+      --nav-h:74px;
+      --ease:cubic-bezier(.2,.7,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{
+      margin:0;
+      min-width:0;
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 82% 0%,rgba(212,168,83,.07),transparent 30%),
+        var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",Arial,sans-serif;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button{color:inherit}
+    img{display:block;max-width:100%;height:auto}
+    ::selection{background:var(--gold);color:#090909}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+    .container{
+      width:calc(100% - 48px);
+      max-width:var(--max);
+      margin-inline:auto;
+    }
+    .section{padding:110px 0}
+    .display{font-family:"Playfair Display",Georgia,serif}
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--dim);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+    .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);flex:0 0 auto}
+    .section-title{
+      margin:10px 0 0;
+      font-size:clamp(38px,5vw,66px);
+      line-height:1.02;
+      letter-spacing:-.045em;
+    }
+    .section-intro{max-width:690px;margin:18px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
+
+    /* NAVIGATION */
+    .nav{
+      position:fixed;
+      inset:0 0 auto;
+      z-index:1000;
+      min-height:var(--nav-h);
+      background:rgba(9,9,9,.82);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+    .nav-inner{min-height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:"Playfair Display",Georgia,serif;font-size:18px;font-weight:600;white-space:nowrap}
+    .brand span{color:var(--gold)}
+    .nav-links{display:flex;align-items:center;gap:25px}
+    .nav-links a{font-size:12px;letter-spacing:.05em;color:#bbb8b1;transition:color .2s ease}
+    .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+    .nav-cta{padding:10px 15px;border:1px solid var(--gold);color:var(--gold)!important}
+    .menu-btn{
+      display:none;
+      width:42px;height:42px;
+      padding:0;
+      border:1px solid var(--line);
+      background:transparent;
+      cursor:pointer;
+      align-items:center;
+      justify-content:center;
+    }
+    .menu-icon{position:relative;width:19px;height:14px;display:block}
+    .menu-icon span{position:absolute;left:0;width:100%;height:1px;background:currentColor;transition:transform .2s,top .2s,opacity .2s}
+    .menu-icon span:nth-child(1){top:0}.menu-icon span:nth-child(2){top:6px}.menu-icon span:nth-child(3){top:12px}
+    .menu-btn.open .menu-icon span:nth-child(1){top:6px;transform:rotate(45deg)}
+    .menu-btn.open .menu-icon span:nth-child(2){opacity:0}
+    .menu-btn.open .menu-icon span:nth-child(3){top:6px;transform:rotate(-45deg)}
+    .mobile-menu{display:none}
+
+    /* PROGRESS */
+    .progress{position:fixed;left:0;top:0;width:0;height:2px;background:var(--gold);z-index:2000}
+
+    /* HERO */
+    .hero{min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 70px) 0 80px;position:relative}
+    .hero::after{
+      content:"";position:absolute;right:-180px;top:18%;width:480px;height:480px;
+      background:radial-gradient(circle,rgba(212,168,83,.1),transparent 68%);pointer-events:none
+    }
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:80px;align-items:center}
+    .hero-kicker{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .hero h1{margin:18px 0;font-size:clamp(48px,7.1vw,94px);line-height:.98;letter-spacing:-.055em;max-width:900px}
+    .hero h1 em{font-style:normal;color:var(--gold)}
+    .hero-lead{max-width:700px;margin:0;color:#c4c1ba;font-size:clamp(18px,2vw,23px);line-height:1.5}
+    .hero-copy{max-width:650px;margin:18px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .btn{
+      min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid var(--gold);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s,transform .2s
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--gold);color:#090909}.btn-primary:hover{background:var(--gold-light);border-color:var(--gold-light)}
+    .btn-secondary{color:var(--gold)}.btn-secondary:hover{background:var(--gold);color:#090909}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:15px 20px;margin-top:30px;color:var(--dim);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .hero-meta span{display:inline-flex;align-items:center;gap:7px}.hero-meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold)}
+    .portrait-wrap{position:relative;min-width:0}
+    .portrait{width:min(100%,480px);margin-left:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);filter:saturate(.9) contrast(1.04)}
+    .portrait-note{position:absolute;left:-25px;bottom:28px;width:210px;padding:15px 17px;background:rgba(12,12,12,.94);border:1px solid var(--line);box-shadow:0 25px 80px rgba(0,0,0,.35);font-size:11px;color:var(--muted)}
+    .portrait-note strong{display:block;margin-bottom:4px;color:var(--gold);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+
+    /* CAPABILITIES */
+    .capabilities{border-block:1px solid var(--line);background:#0d0d0d}
+    .cap-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+    .cap{min-width:0;padding:26px 17px;border-right:1px solid var(--line);color:#c8c5be;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+    .cap:first-child{border-left:1px solid var(--line)}
+    .cap::before{content:attr(data-no);display:block;margin-bottom:13px;color:var(--gold);font-size:9px;letter-spacing:.12em}
+
+    /* WORK */
+    .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0}
+    .filter{padding:9px 12px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+    .filter:hover,.filter.active{border-color:var(--gold);color:var(--gold)}
+    .work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+    .work-card{position:relative;min-width:0;min-height:320px;overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+    .work-card.large{grid-column:span 6}.work-card.small{grid-column:span 3}
+    .work-card img{width:100%;height:100%;min-height:320px;object-fit:cover;transition:transform .6s var(--ease),filter .4s}
+    .work-card:hover img{transform:scale(1.045);filter:brightness(.7)}
+    .work-overlay{position:absolute;left:0;right:0;bottom:0;padding:58px 21px 19px;background:linear-gradient(transparent,rgba(0,0,0,.94))}
+    .work-tag{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .work-title{margin:5px 0 0;font-family:"Playfair Display",Georgia,serif;font-size:22px;line-height:1.2}
+    .work-description{margin:6px 0 0;color:#aaa;font-size:12px;line-height:1.55}
+    .work-card.is-hidden{display:none}
+
+    /* VIDEO */
+    .video-section{background:var(--surface)}
+    .video-filter-bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:32px 0 0;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+    .video-filter-bar::-webkit-scrollbar{display:none}
+    .video-filter{flex:0 0 auto;padding:9px 12px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+    .video-filter:hover,.video-filter.active{border-color:var(--gold);color:var(--gold)}
+    .video-category{margin-top:42px}
+    .video-category:first-of-type{margin-top:30px}
+    .video-category.is-hidden{display:none}
+    .video-category-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:14px}
+    .video-category-heading h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:25px;line-height:1.15}
+    .video-category-heading span{color:var(--dim);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .video-card{min-width:0;border:1px solid var(--line);background:#0d0d0d;overflow:hidden}
+    .video-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;background:#080808}
+    .video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+    .video-card:hover .video-thumb img{transform:scale(1.03)}
+    .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.45);display:grid;place-items:center;transition:.2s}
+    .play::after{content:"";margin-left:4px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid white}
+    .video-card:hover .play{background:var(--gold);border-color:var(--gold)}.video-card:hover .play::after{border-left-color:#090909}
+    .video-info{padding:20px}.video-meta{display:flex;gap:11px;flex-wrap:wrap;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.video-info h3{margin:7px 0 6px;font-family:"Playfair Display",Georgia,serif;font-size:23px}.video-info p{margin:0;color:var(--muted);font-size:13px}
+    .video-card.is-hidden{display:none}
+
+    /* CASE STUDIES */
+    .case-list{display:grid;gap:18px;margin-top:50px}
+    .case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-width:0;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+    .case.reverse{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+    .case.reverse .case-image{order:2}
+    .case-image{min-height:420px}.case-image img{width:100%;height:100%;object-fit:cover}
+    .case-body{padding:42px}.case-number{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.15em}.case h3{margin:10px 0 17px;font-family:"Playfair Display",Georgia,serif;font-size:34px;line-height:1.12}.case-lead{color:#c2c0ba;font-size:15px;line-height:1.75}.case-details{display:grid;gap:13px;margin-top:24px}.detail{padding-top:13px;border-top:1px solid var(--line)}.detail strong{display:block;margin-bottom:4px;color:var(--gold);font-size:9px;letter-spacing:.14em;text-transform:uppercase}.detail span{color:var(--muted);font-size:13px}.case-link{display:inline-flex;margin-top:25px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+    /* SERVICES */
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:46px}
+    .service{min-width:0;min-height:205px;padding:27px;border:1px solid var(--line);background:var(--surface);transition:transform .25s,border-color .25s}.service:hover{transform:translateY(-3px);border-color:rgba(212,168,83,.65)}.service-num{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.14em}.service h3{margin:17px 0 8px;font-size:19px}.service p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+
+    /* PROCESS */
+    .process{background:#0d0d0d}.process-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:46px;border-block:1px solid var(--line)}.process-step{min-width:0;padding:29px 21px;border-right:1px solid var(--line)}.process-step:last-child{border-right:0}.process-step .num{color:var(--gold);font-family:"Playfair Display",Georgia,serif;font-size:29px}.process-step h3{margin:15px 0 7px;font-size:17px}.process-step p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:90px;align-items:start}.about-copy{margin:0;color:#bbb9b3;font-size:19px;line-height:1.85}.about-copy strong{color:var(--text)}.facts{border-top:1px solid var(--line)}.fact{padding:16px 0;border-bottom:1px solid var(--line)}.fact label{display:block;margin-bottom:5px;color:var(--dim);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.fact p{margin:0;color:#e2e0db;font-size:13px;line-height:1.6}.stack{margin-top:29px}.stack h3{margin:0;color:var(--gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.chip{padding:7px 9px;border:1px solid var(--line);color:#aaa;font-size:10px}
+
+    /* CONTACT */
+    .contact{background:var(--surface)}.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:75px;margin-top:50px}.contact-title{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,5vw,66px);line-height:1.02;letter-spacing:-.045em}.contact-copy{max-width:520px;margin:18px 0 0;color:var(--muted);line-height:1.8}
+    form{display:grid;gap:11px}.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}input,textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:0;background:#0d0d0d;color:var(--text);padding:14px 15px;outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:145px;resize:vertical}.form-status{display:none;padding:11px;border:1px solid rgba(212,168,83,.4);color:var(--gold);font-size:12px}.form-status.show{display:block}
+
+    /* FOOTER + BACK TOP */
+    footer{border-top:1px solid var(--line);padding:27px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-copy{margin:0;color:var(--dim);font-size:11px}.footer-mark{font-family:"Playfair Display",Georgia,serif;color:#aaa;font-size:14px}.back-top{position:fixed;right:20px;bottom:20px;z-index:800;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--gold);background:rgba(9,9,9,.92);color:var(--gold);cursor:pointer;opacity:0;visibility:hidden;transition:.2s}.back-top.show{opacity:1;visibility:visible}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;z-index:3000;padding:28px;background:rgba(0,0,0,.97);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.2s}.lightbox.open{opacity:1;visibility:visible}.lb-image{max-width:92vw;max-height:82vh;width:auto;height:auto;object-fit:contain}.lb-close,.lb-prev,.lb-next{position:absolute;border:0;background:transparent;color:#fff;cursor:pointer;line-height:1}.lb-close{right:22px;top:17px;font-size:38px}.lb-prev{left:18px;top:50%;transform:translateY(-50%);font-size:42px}.lb-next{right:18px;top:50%;transform:translateY(-50%);font-size:42px}.lb-caption{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);max-width:80%;text-align:center;color:#aaa;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+
+    /* VIDEO MODAL */
+    .video-modal{position:fixed;inset:0;z-index:3100;padding:20px;background:rgba(0,0,0,.97);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.2s}.video-modal.open{opacity:1;visibility:visible}.video-modal-box{position:relative;width:min(1100px,94vw);aspect-ratio:16/9;background:#050505;border:1px solid var(--line);display:grid;place-items:center;overflow:visible}.video-modal-player{width:100%;height:100%;display:block;background:#000;object-fit:contain}.video-modal-placeholder{max-width:560px;padding:28px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}.video-modal-close{position:absolute;right:0;top:-48px;border:0;background:transparent;color:#fff;font-size:34px;cursor:pointer}.video-modal-title{position:absolute;left:0;bottom:-31px;color:#aaa;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+
+    .video-slot{position:absolute;right:10px;top:10px;padding:5px 7px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);color:#ddd;font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .video-thumb:focus-visible,.filter:focus-visible,.video-filter:focus-visible,.work-card:focus-visible,.menu-btn:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+        /* MOTION */
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+
+    /* TABLET */
+    @media (max-width:1050px){
+      .nav-links{gap:16px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:50px}.hero h1{font-size:clamp(48px,7.4vw,76px)}
+      .cap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cap:nth-child(3){border-right:0}.cap:nth-child(4){border-left:1px solid var(--line)}
+      .work-card.large,.work-card.small{grid-column:span 6}.work-card.small:nth-child(3n){grid-column:span 6}
+      .process-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.process-step:nth-child(3n){border-right:0}.process-step:nth-child(n+4){border-top:1px solid var(--line)}
+      .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{gap:55px}.case,.case.reverse{grid-template-columns:1fr}.case.reverse .case-image{order:0}.case-image{min-height:340px}
+    }
+
+    /* MOBILE */
+    @media (max-width:760px){
+      :root{--nav-h:66px}
+      .container{width:calc(100% - 30px)}
+      .section{padding:78px 0}
+      .nav-inner{min-height:66px}.brand{font-size:16px}.nav-links{display:none}.menu-btn{display:flex}.mobile-menu{width:calc(100% - 30px);padding:8px 0 16px;background:rgba(9,9,9,.98)}.mobile-menu.open{display:block}.mobile-menu a{display:block;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:#bbb8b1}.mobile-menu a:last-child{color:var(--gold);border-bottom:0}
+      .hero{min-height:auto;padding:112px 0 66px}.hero-grid{grid-template-columns:1fr;gap:45px}.hero h1{font-size:clamp(43px,14vw,70px);line-height:1.01}.hero-lead{font-size:18px}.hero-copy{font-size:14px}.actions{display:grid;grid-template-columns:1fr;gap:10px}.btn{width:100%}.hero-meta{gap:11px 15px;font-size:9px}.portrait{width:100%;max-width:none}.portrait-note{position:relative;left:auto;bottom:auto;width:auto;margin:-28px 16px 0;z-index:2}.hero::after{width:300px;height:300px;right:-150px}
+      .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{padding:20px 13px;font-size:9px}.cap:nth-child(odd){border-left:1px solid var(--line)}.cap:nth-child(even){border-right:0}.cap:nth-child(3){border-right:1px solid var(--line)}
+      .section-title{font-size:clamp(38px,11vw,52px)}.section-intro{font-size:14px}.filter-bar{gap:7px;margin:28px 0}.filter{padding:8px 10px;font-size:9px}
+      .work-grid{grid-template-columns:1fr 1fr;gap:10px}.work-card.large,.work-card.small,.work-card.small:nth-child(3n){grid-column:span 1}.work-card:first-child{grid-column:1 / -1}.work-card,.work-card img{min-height:230px}.work-overlay{padding:48px 13px 13px}.work-title{font-size:17px}.work-description{display:none}.work-tag{font-size:8px}
+      .video-grid,.service-grid,.contact-grid{grid-template-columns:1fr;gap:14px}video-grid{margin-top:32px}.video-info{padding:16px}.video-info h3{font-size:21px}.video-info p{font-size:12px}.play{width:54px;height:54px}
+      .case-body{padding:27px 21px}.case-image{min-height:260px}.case h3{font-size:30px}.case-lead{font-size:14px}.detail span{font-size:12px}
+      .process-grid{grid-template-columns:1fr}.process-step,.process-step:nth-child(n){border-right:0;border-bottom:1px solid var(--line);border-top:0}.process-step:last-child{border-bottom:0}
+      .about-grid{grid-template-columns:1fr;gap:48px}.about-copy{font-size:17px;line-height:1.75}
+      .contact-grid{margin-top:35px;gap:40px}.contact-title{font-size:clamp(40px,12vw,57px)}.form-row{grid-template-columns:1fr}.contact-link{font-size:10px}
+      .footer-inner{flex-direction:column;align-items:flex-start}.back-top{right:15px;bottom:15px}.lightbox{padding:15px}.lb-image{max-width:96vw;max-height:78vh}.lb-prev{left:6px}.lb-next{right:6px}.lb-close{right:10px}.lb-caption{max-width:90%;bottom:10px}
+    }
+
+    @media (max-width:390px){
+      .container{width:calc(100% - 24px)}
+      .hero h1{font-size:42px}.brand{font-size:15px}.cap{font-size:8px}.work-card,.work-card img{min-height:205px}.work-title{font-size:15px}.case h3{font-size:27px}.service{padding:22px}.contact-title{font-size:39px}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.work-card img,.video-thumb img,.service{transition:none!important}
+    }
+
+    /* --- RESPONSIVE GOOGLE DRIVE MODAL FIX --- */
+    @media (max-width: 760px) {
+      .video-modal-box {
+        aspect-ratio: auto !important;
+        height: 75vh !important;
+        width: 96vw !important;
+      }
+      .video-modal-close {
+        top: -40px !important;
+        right: 0px !important;
+      }
+    }
+
+    /* Contact dropdown */
+    .contact-dropdown{position:relative;display:inline-block;margin-top:26px}
+    .contact-dropdown-btn{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;background:transparent;color:var(--gold);transition:background .2s,color .2s,border-color .2s,transform .2s}
+    .contact-dropdown-btn:hover{background:var(--gold);color:#090909}
+    .contact-dropdown-btn::after{content:" ▼";font-size:9px;margin-left:6px}
+    .contact-dropdown-content{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:180px;z-index:100;background:var(--surface);border:1px solid var(--line);padding:8px}
+    .contact-dropdown.active .contact-dropdown-content{display:block}
+    .contact-dropdown-content .contact-link{display:block;padding:10px 13px;border:1px solid var(--line);color:#c5c3bd;font-size:11px;transition:.2s;text-decoration:none;margin:4px 0;text-align:center}
+    .contact-dropdown-content .contact-link:hover{border-color:var(--gold);color:var(--gold)}
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">MIRACLE <span>OKORO</span></a>
+      <div class="nav-links" id="desktopNav">
+        <a href="#work">Work</a>
+        <a href="#videos">Videos</a>
+        <a href="#projects">Case Studies</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Start a Project</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="container mobile-menu" id="mobileMenu">
+      <a href="#work">Work</a>
+      <a href="#videos">Videos</a>
+      <a href="#projects">Case Studies</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Start a Project</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="hero-kicker">AI Creative Director · Visual Storyteller</div>
+          <h1 class="display">AI visuals.<br><em>Cinematic stories.</em><br>Commercial impact.</h1>
+          <p class="hero-lead">I turn ideas into premium AI-powered visuals, cinematic video and branded content that people remember.</p>
+          <p class="hero-copy">From product campaigns and commercial advertising to cinematic storytelling, I combine creative direction, prompt engineering, AI production and precision editing to build work that looks intentional — not generic.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact">Start a Project</a>
+            <a class="btn btn-secondary" href="#work">View Selected Work</a>
+          </div>
+          <div class="hero-meta">
+            <span>Commercial AI</span><span>Cinematic Video</span><span>Creative Direction</span><span>Based in Nigeria</span>
+          </div>
+        </div>
+
+        <div class="portrait-wrap reveal">
+          <img class="portrait" src="https://drive.google.com/thumbnail?id=1o-BMBCmNbnoziz75Y0foLyRz-Do0XqIj&sz=w1000" alt="Portrait of Miracle Okoro" loading="eager">
+          <div class="portrait-note"><strong>Creative Philosophy</strong>AI is the production system. Creative thinking is the advantage.</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="capabilities" aria-label="Capabilities">
+      <div class="container cap-grid">
+        <div class="cap" data-no="01">AI Commercials</div>
+        <div class="cap" data-no="02">Product Campaigns</div>
+        <div class="cap" data-no="03">Cinematic Video</div>
+        <div class="cap" data-no="04">AI Storytelling</div>
+        <div class="cap" data-no="05">Social Content</div>
+        <div class="cap" data-no="06">Creative Direction</div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">01 — Selected Work</span>
+          <h2 class="section-title display">The work speaks first.</h2>
+          <p class="section-intro">A curated selection of commercial visuals, product concepts, fashion imagery and cinematic worlds.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Portfolio categories">
+          <button class="filter active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" type="button" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
+          <button class="filter" type="button" data-filter="cinematic" role="tab" aria-selected="false">Cinematic</button>
+          <button class="filter" type="button" data-filter="beauty" role="tab" aria-selected="false">Fashion &amp; Beauty</button>
+          <button class="filter" type="button" data-filter="product" role="tab" aria-selected="false">Product</button>
+          <button class="filter" type="button" data-filter="storytelling" role="tab" aria-selected="false">Storytelling</button>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <article class="work-card large reveal" data-category="commercial product" data-index="0" tabindex="0" role="button" aria-label="Open LUMINA — Hydration Campaign">
+            <img src="https://drive.google.com/thumbnail?id=19dVyq0kN9BfATO-IokW6O-fBkNprRc7T&sz=w1200" alt="LUMINA product campaign" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">commercial · product</div><h3 class="work-title">LUMINA — Hydration Campaign</h3><p class="work-description">Premium advertising visual direction for a modern hydration brand.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="beauty commercial" data-index="1" tabindex="0" role="button" aria-label="Open Beauty Editorial">
+            <img src="https://drive.google.com/thumbnail?id=193KQbKkkrMo5pWyGuZwjDwn28cy15Fsx&sz=w1000" alt="Beauty campaign reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">Beauty · Commercial</div><h3 class="work-title">Beauty Editorial</h3><p class="work-description">Luxury beauty direction with an editorial portrait treatment.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="beauty product commercial" data-index="2" tabindex="0" role="button" aria-label="Open Luxury Skincare">
+            <img src="https://drive.google.com/thumbnail?id=13IgbNo7-cGQMARtWwe0PbwJUcjoLhy_K&sz=w1000" alt="Luxury skincare product reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">beauty · product · commercial</div><h3 class="work-title">Luxury Skincare</h3><p class="work-description">Premium product composition designed for a beauty campaign.</p></div>
+          </article>
+          <article class="work-card large reveal" data-category="cinematic storytelling" data-index="3" tabindex="0" role="button" aria-label="Open Umudara — Visual World">
+            <img src="https://drive.google.com/thumbnail?id=1dMc3XvswHIjQseNurPnVBAggH4lrMOli&sz=w1200" alt="Nigerian cinematic storytelling reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">cinematic · storytelling</div><h3 class="work-title">Umudara — Visual World</h3><p class="work-description">A grounded Nigerian cinematic world built around atmosphere and narrative.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="beauty commercial" data-index="4" tabindex="0" role="button" aria-label="Open Noir Beauty">
+            <img src="https://drive.google.com/thumbnail?id=1u1olg3VtnGnd4_yO5Q2xjBqV73L82G4S&sz=w1000" alt="Dramatic beauty reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">Beauty · Commercial</div><h3 class="work-title">Noir Beauty</h3><p class="work-description">High-contrast editorial direction with a premium campaign feel.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="commercial product" data-index="5" tabindex="0" role="button" aria-label="Open Performance Product">
+            <img src="https://drive.google.com/thumbnail?id=1HBvhYlhQ4wSADANF899grrkk3SGuOqp4&sz=w1000" alt="Sports drink commercial reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">commercial · product</div><h3 class="work-title">Performance Product</h3><p class="work-description">Energetic product composition designed for commercial advertising.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="fashion beauty" data-index="6" tabindex="0" role="button" aria-label="Open Fashion Editorial">
+            <img src="https://drive.google.com/thumbnail?id=1yVzFRi2SV5hW4M7f94Yf0r6jLZIFXm8J&sz=w1000" alt="Fashion editorial reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">fashion · beauty</div><h3 class="work-title">Fashion Editorial</h3><p class="work-description">Contemporary fashion direction with a clean editorial finish.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="cinematic beauty" data-index="7" tabindex="0" role="button" aria-label="Open Golden Hour Portrait">
+            <img src="https://drive.google.com/thumbnail?id=1h-RwYMdHkDzpM8ZzRkr1O82NMPIhesZf&sz=w1000" alt="Aesthetic portrait reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">cinematic · beauty</div><h3 class="work-title">Golden Hour Portrait</h3><p class="work-description">Mood-led portrait direction built around warmth, atmosphere and visual texture.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="commercial product beauty" data-index="8" tabindex="0" role="button" aria-label="Open Black & Gold Skincare">
+            <img src="https://drive.google.com/thumbnail?id=1qs8wFF5nBDgGqTV6HeVXhjon5uAtUzGk&sz=w1000" alt="Minimalist skincare reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">commercial · product · beauty</div><h3 class="work-title">Black & Gold Skincare</h3><p class="work-description">Minimal premium packaging direction with luxury visual language.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="cinematic storytelling" data-index="9" tabindex="0" role="button" aria-label="Open Field of Light">
+            <img src="https://drive.google.com/thumbnail?id=1IsVatf5ng7-j9ORTUptTs2_HoJ8yppy0&sz=w1000" alt="Moody outdoor portrait reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">cinematic · storytelling</div><h3 class="work-title">Field of Light</h3><p class="work-description">Atmospheric storytelling image built around environment and emotion.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="commercial product" data-index="10" tabindex="0" role="button" aria-label="Open Haircare Campaign">
+            <img src="https://drive.google.com/thumbnail?id=1N_qYbB-r9xMSqROUWsrfBZfkOKK2IyMl&sz=w1000" alt="Haircare product reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">commercial · product</div><h3 class="work-title">Haircare Campaign</h3><p class="work-description">Clean commercial product framing for a modern beauty campaign.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="commercial product beauty" data-index="11" tabindex="0" role="button" aria-label="Open Luxury Fragrance">
+            <img src="https://drive.google.com/thumbnail?id=1zmY-Kxtu82w0D3xBZ4uqDdMSKJtT9gE6&sz=w1000" alt="Perfume product reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">commercial · product · beauty</div><h3 class="work-title">Luxury Fragrance</h3><p class="work-description">Elegant product composition with premium editorial restraint.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="fashion beauty" data-index="12" tabindex="0" role="button" aria-label="Open Editorial Fashion">
+            <img src="https://drive.google.com/thumbnail?id=1cwGXfMqV5axx833c6BklZuwbTlrQciZa&sz=w1000" alt="Fashion campaign reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">fashion · beauty</div><h3 class="work-title">Editorial Fashion</h3><p class="work-description">High-end fashion composition with a cinematic campaign feel.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="beauty commercial" data-index="13" tabindex="0" role="button" aria-label="Open Beauty Close-Up">
+            <img src="https://drive.google.com/thumbnail?id=1SOvRScKcKS1e1Q2Sc399wEEpGYOlYDPQ&sz=w1000" alt="Beauty portrait reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">Beauty · Commercial</div><h3 class="work-title">Beauty Close-Up</h3><p class="work-description">Close-up beauty direction focused on expression, texture and detail.</p></div>
+          </article>
+          <article class="work-card small reveal" data-category="beauty cinematic" data-index="14" tabindex="0" role="button" aria-label="Open Colour Study">
+            <img src="https://drive.google.com/thumbnail?id=1qExucbKgGwEDkjvoDa5kGRg21RkkYIua&sz=w1000" alt="Creative beauty reference" loading="lazy">
+            <div class="work-overlay"><div class="work-tag">beauty · cinematic</div><h3 class="work-title">Colour Study</h3><p class="work-description">Expressive beauty imagery with controlled studio lighting and colour.</p></div>
+          </article>
+        </div>
+    </section>
+
+    <section class="section video-section" id="videos">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">02 — Moving Image</span>
+          <h2 class="section-title display">When the image starts moving.</h2>
+          <p class="section-intro">A curated video reel across commercial advertising, cinematic storytelling, AI podcast production, animation, UGC and selected work.</p>
+        </div>
+
+        <div class="video-filter-bar reveal" role="tablist" aria-label="Video portfolio categories">
+          <button class="video-filter active" type="button" data-video-filter="all" role="tab" aria-selected="true">All Videos</button>
+          <button class="video-filter" type="button" data-video-filter="commercial" role="tab" aria-selected="false">Commercial Ads</button>
+          <button class="video-filter" type="button" data-video-filter="cinematic" role="tab" aria-selected="false">Cinematic</button>
+          <button class="video-filter" type="button" data-video-filter="podcast" role="tab" aria-selected="false">AI Podcast</button>
+          <button class="video-filter" type="button" data-video-filter="animation" role="tab" aria-selected="false">Animation</button>
+          <button class="video-filter" type="button" data-video-filter="ugc" role="tab" aria-selected="false">UGC</button>
+          <button class="video-filter" type="button" data-video-filter="general" role="tab" aria-selected="false">General</button>
+        </div>
+
+        <section class="video-category" data-video-category-section="commercial">
+          <div class="video-category-heading"><h3>Commercial Ads</h3><span>2 projects</span></div>
+          <div class="video-grid">
+          <article class="video-card reveal" data-video-category="commercial">
+            <div class="video-thumb" data-video-src=" https://youtu.be/UpA2H__kwYM
+" data-video-title="Commercial Video 01" tabindex="0" role="button" aria-label="Play Commercial Video 01">
+              <img src="https://images.pexels.com/photos/11908414/pexels-photo-11908414.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 01</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>Commercial Ads</span><span>AI Video</span></div>
+              <h3>Commercial Video 01</h3>
+              <p>Premium commercial advertising built around movement, light and product storytelling.</p>
+            </div>
+          </article>
+          <article class="video-card reveal" data-video-category="commercial">
+            <div class="video-thumb" data-video-src="https://youtu.be/ZaJDfu91PQo" data-video-title="Commercial Video 02" tabindex="0" role="button" aria-label="Play Commercial Video 02">
+              <img src="https://images.pexels.com/photos/29611520/pexels-photo-29611520.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 02</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>Commercial Ads</span><span>AI Video</span></div>
+              <h3>Commercial Video 02</h3>
+              <p>A second commercial showcase for polished brand and product work.</p>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="video-category" data-video-category-section="cinematic">
+          <div class="video-category-heading"><h3>Cinematic Storytelling</h3><span>2 projects</span></div>
+          <div class="video-grid">
+          <article class="video-card reveal" data-video-category="cinematic">
+            <div class="video-thumb" data-video-src="https://youtube.com/shorts/lkrZkQJA37M?feature=share" data-video-title="Cinematic Sequence 01" tabindex="0" role="button" aria-label="Play Cinematic Sequence 01">
+              <img src="https://images.pexels.com/photos/9827698/pexels-photo-9827698.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 01</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>Cinematic Storytelling</span><span>AI Video</span></div>
+              <h3>Cinematic Sequence 01</h3>
+              <p>Atmospheric storytelling designed around character, tension and visual continuity.</p>
+            </div>
+          </article>
+          <article class="video-card reveal" data-video-category="cinematic">
+            <div class="video-thumb" data-video-src="https://youtube.com/shorts/wvQFNrtSq_M?feature=share" data-video-title="Cinematic Sequence 02" tabindex="0" role="button" aria-label="Play Cinematic Sequence 02">
+              <img src="https://images.pexels.com/photos/30732874/pexels-photo-30732874.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 02</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>Cinematic Storytelling</span><span>AI Video</span></div>
+              <h3>Cinematic Sequence 02</h3>
+              <p>Narrative-first visual direction with cinematic pacing and grounded world-building.</p>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="video-category" data-video-category-section="podcast">
+          <div class="video-category-heading"><h3>AI Podcast</h3><span>2 projects</span></div>
+          <div class="video-grid">
+          <article class="video-card reveal" data-video-category="podcast">
+            <div class="video-thumb" data-video-src="https://youtube.com/shorts/eI80hw7SYIs?feature=share" data-video-title="AI Podcast Episode 01" tabindex="0" role="button" aria-label="Play AI Podcast Episode 01">
+              <img src="https://images.pexels.com/photos/20003218/pexels-photo-20003218.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 01</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>AI Podcast</span><span>AI Video</span></div>
+              <h3>AI Podcast Episode 01</h3>
+              <p>AI-assisted podcast production with strong framing, dialogue rhythm and editorial polish.</p>
+            </div>
+          </article>
+          <article class="video-card reveal" data-video-category="podcast">
+            <div class="video-thumb" data-video-src="https://youtu.be/wXf5yrhL5gY" data-video-title="AI Podcast Episode 02" tabindex="0" role="button" aria-label="Play AI Podcast Episode 02">
+              <img src="https://images.pexels.com/photos/11908414/pexels-photo-11908414.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 02</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>AI Podcast</span><span>AI Video</span></div>
+              <h3>AI Podcast Episode 02</h3>
+              <p>A second podcast showcase demonstrating cinematic studio presentation and social-ready editing.</p>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="video-category" data-video-category-section="animation">
+          <div class="video-category-heading"><h3>Animation</h3><span>2 projects</span></div>
+          <div class="video-grid">
+          <article class="video-card reveal" data-video-category="animation">
+            <div class="video-thumb" data-video-src="https://youtu.be/wh1PxoBjoXY" data-video-title="Animation Project 01" tabindex="0" role="button" aria-label="Play Animation Project 01">
+              <img src="https://images.pexels.com/photos/13918628/pexels-photo-13918628.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 01</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>Animation</span><span>AI Video</span></div>
+              <h3>Animation Project 01</h3>
+              <p>Motion-led visual storytelling, designed for digital campaigns and branded content.</p>
+            </div>
+          </article>
+          <article class="video-card reveal" data-video-category="animation">
+            <div class="video-thumb" data-video-src="https://youtube.com/shorts/puRZxlz7RQo?feature=share" data-video-title="Animation Project 02" tabindex="0" role="button" aria-label="Play Animation Project 02">
+              <img src="https://images.pexels.com/photos/35667388/pexels-photo-35667388.png?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 02</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>Animation</span><span>AI Video</span></div>
+              <h3>Animation Project 02</h3>
+              <p>A second animation showcase for kinetic, stylized and concept-driven work.</p>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="video-category" data-video-category-section="ugc">
+          <div class="video-category-heading"><h3>UGC Content</h3><span>2 projects</span></div>
+          <div class="video-grid">
+          <article class="video-card reveal" data-video-category="ugc">
+            <div class="video-thumb" data-video-src="https://youtu.be/DDBXf1G1L9E" data-video-title="UGC Project 01" tabindex="0" role="button" aria-label="Play UGC Project 01">
+              <img src="https://images.pexels.com/photos/5946338/pexels-photo-5946338.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 01</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>UGC Content</span><span>AI Video</span></div>
+              <h3>UGC Project 01</h3>
+              <p>Authentic social-first content designed to feel natural while retaining premium editing.</p>
+            </div>
+          </article>
+          <article class="video-card reveal" data-video-category="ugc">
+            <div class="video-thumb" data-video-src="https://youtube.com/shorts/axY89WtmGco?feature=share" data-video-title="UGC Project 02" tabindex="0" role="button" aria-label="Play UGC Project 02">
+              <img src="https://images.pexels.com/photos/19583558/pexels-photo-19583558.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 02</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>UGC Content</span><span>AI Video</span></div>
+              <h3>UGC Project 02</h3>
+              <p>A second UGC showcase combining creator-style delivery with polished visual direction.</p>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="video-category" data-video-category-section="general">
+          <div class="video-category-heading"><h3>General / Selected</h3><span>2 projects</span></div>
+          <div class="video-grid">
+          <article class="video-card reveal" data-video-category="general">
+            <div class="video-thumb" data-video-src="https://youtube.com/shorts/eSCi1JiRkME?feature=share" data-video-title="Selected Work 01" tabindex="0" role="button" aria-label="Play Selected Work 01">
+              <img src="https://images.pexels.com/photos/28609628/pexels-photo-28609628.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 01</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>General / Selected</span><span>AI Video</span></div>
+              <h3>Selected Work 01</h3>
+              <p>A flexible showcase slot for any standout project that deserves front-row visibility.</p>
+            </div>
+          </article>
+          <article class="video-card reveal" data-video-category="general">
+            <div class="video-thumb" data-video-src="https://youtube.com/shorts/ujMNB1LSGEw?feature=share" data-video-title="Selected Work 02" tabindex="0" role="button" aria-label="Play Selected Work 02">
+              <img src="https://images.pexels.com/photos/30007515/pexels-photo-30007515.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Video thumbnail" loading="lazy">
+              <div class="play" aria-hidden="true"></div>
+              <span class="video-slot">VIDEO 02</span>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span>General / Selected</span><span>AI Video</span></div>
+              <h3>Selected Work 02</h3>
+              <p>Another rotating showcase slot for your strongest commercial, podcast, animation or cinematic work.</p>
+            </div>
+          </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">03 — Featured Projects</span>
+          <h2 class="section-title display">Concepts built beyond the prompt.</h2>
+          <p class="section-intro">The strongest AI work is not just a beautiful frame. It starts with an idea, a visual system and a reason for every creative decision.</p>
+        </div>
+        <div class="case-list">
+          <article class="case reveal">
+            <div class="case-image"><img src="https://images.pexels.com/photos/14565298/pexels-photo-14565298.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Temporary LUMINA campaign reference image" loading="lazy"></div>
+            <div class="case-body"><div class="case-number">CASE STUDY 01</div><h3>LUMINA Commercial Ad Campaign</h3><p class="case-lead">A premium visual advertising concept designed to make a hydration product feel energetic, aspirational and commercially valuable.</p><div class="case-details"><div class="detail"><strong>Objective</strong><span>Create a finished commercial campaign rather than a simple AI-generated image.</span></div><div class="detail"><strong>Approach</strong><span>Prompt engineering, art direction, product composition, typography planning and cinematic lighting.</span></div><div class="detail"><strong>Deliverables</strong><span>Ready-to-publish advertising poster concepts and campaign visuals.</span></div></div><a class="case-link" href="#contact">Discuss a similar project →</a></div>
+          </article>
+          <article class="case reverse reveal">
+            <div class="case-image"><img src="https://images.pexels.com/photos/30007515/pexels-photo-30007515.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Temporary Nigerian cinematic project reference image" loading="lazy"></div>
+            <div class="case-body"><div class="case-number">CASE STUDY 02</div><h3>Umudara Cinematic Web Drama</h3><p class="case-lead">A narrative-first visual system for a Nigerian cinematic series, built around consistent characters, environments, atmosphere and shot-by-shot storytelling.</p><div class="case-details"><div class="detail"><strong>Objective</strong><span>Build a cohesive visual world that can survive a multi-scene production.</span></div><div class="detail"><strong>Approach</strong><span>Character locks, visual bible, cinematic shot design, continuity rules and structured screenplay planning.</span></div><div class="detail"><strong>Deliverables</strong><span>Visual story bible, character specifications and structured cinematic scene breakdowns.</span></div></div><a class="case-link" href="#contact">Discuss a similar project →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="reveal"><span class="eyebrow">04 — Services</span><h2 class="section-title display">Creative services with a commercial mindset.</h2><p class="section-intro">I can enter at the idea stage, the production stage or the final-edit stage — depending on what the project needs.</p></div>
+        <div class="service-grid">
+          <article class="service reveal"><div class="service-num">01</div><h3>AI Image Generation</h3><p>Custom campaign visuals, editorial imagery, product concepts and branded AI art built around a clear creative direction.</p></article>
+          <article class="service reveal"><div class="service-num">02</div><h3>Commercial Video Editing</h3><p>Short-form ads, product films and branded videos shaped through pacing, sound, transitions, typography and visual rhythm.</p></article>
+          <article class="service reveal"><div class="service-num">03</div><h3>AI Video Production</h3><p>Concept-to-shot planning for AI video, including image references, motion prompts, continuity and cinematic shot design.</p></article>
+          <article class="service reveal"><div class="service-num">04</div><h3>UGC &amp; Social Content</h3><p>Scroll-stopping social concepts designed to feel native to the platform while maintaining a strong visual identity.</p></article>
+          <article class="service reveal"><div class="service-num">05</div><h3>Product &amp; Beauty Campaigns</h3><p>Premium product storytelling for skincare, beauty, fashion, lifestyle, beverages and other consumer brands.</p></article>
+          <article class="service reveal"><div class="service-num">06</div><h3>Creative Direction</h3><p>Visual strategy from concept and references through production, post-production and final delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="reveal"><span class="eyebrow">05 — How I Work</span><h2 class="section-title display">A process built for clarity.</h2><p class="section-intro">The goal is not to generate more content. The goal is to create the right content with a clear visual reason behind it.</p></div>
+        <div class="process-grid">
+          <div class="process-step reveal"><div class="num">01</div><h3>Discover</h3><p>Understand the brand, audience, objective and creative problem.</p></div>
+          <div class="process-step reveal"><div class="num">02</div><h3>Direct</h3><p>Define the visual language, references, composition and storytelling direction.</p></div>
+          <div class="process-step reveal"><div class="num">03</div><h3>Produce</h3><p>Build the visuals with AI tools, prompt engineering and controlled iteration.</p></div>
+          <div class="process-step reveal"><div class="num">04</div><h3>Refine</h3><p>Edit, grade, animate and polish until the work feels deliberate and finished.</p></div>
+          <div class="process-step reveal"><div class="num">05</div><h3>Deliver</h3><p>Prepare the final assets for the platform, campaign or production they were designed for.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">06 — About</span>
+          <h2 class="section-title display">The person behind the frames.</h2>
+          <p class="about-copy">I am <strong>Okoro Miracle Chidera</strong>, a freelance AI creator, visual storyteller and video editor with an analytical foundation. I enjoy taking a rough idea and turning it into a visual system — something that can become a campaign, a cinematic sequence, a social asset or an entire creative world.</p>
+          <p class="about-copy" style="margin-top:18px">My approach is simple: <strong>technology should serve the idea.</strong> I use AI for speed and possibility, but creative judgment, storytelling, composition and editing determine whether the final work actually feels premium.</p>
+        </div>
+        <div class="reveal">
+          <div class="facts">
+            <div class="fact"><label>Location</label><p>Enugu, Nigeria</p></div>
+            <div class="fact"><label>Role</label><p>AI Creative Director · Visual Storyteller · Video Editor</p></div>
+            <div class="fact"><label>Experience</label><p>2+ years of creative and digital experience</p></div>
+            <div class="fact"><label>Specialties</label><p>AI Image Generation, AI Video, Video Editing, Creative Direction, Motion Graphics, UGC</p></div>
+            <div class="fact"><label>Background</label><p>Analytical problem-solver turned creative professional</p></div>
+          </div>
+          <div class="stack"><h3>Creative Stack</h3><div class="chips"><span class="chip">Higgsfield</span><span class="chip">Flow AI</span><span class="chip">Nano Banana Pro</span><span class="chip">Freepik</span><span class="chip">Grok</span><span class="chip">Midjourney</span><span class="chip">Kling AI</span><span class="chip">GPT</span><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">CapCut</span><span class="chip">Canva</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="reveal"><span class="eyebrow">07 — Let's Work Together</span><h2 class="contact-title">Have an idea?<br><span style="color:var(--gold)">Let's build it.</span></h2><p class="contact-copy">Tell me what you are trying to create, what the content needs to achieve and where it will be used. I will turn that into a clear creative direction.</p>
+        <div class="contact-dropdown" id="contactDropdown">
+          <button class="btn btn-secondary contact-dropdown-btn" type="button" aria-expanded="false" aria-controls="contactDropdownContent">Contact Options</button>
+          <div class="contact-dropdown-content" id="contactDropdownContent" role="menu">
+            <a class="contact-link" href="mailto:piodex75@gmail.com" role="menuitem">Email</a>
+            <a class="contact-link" href="https://wa.me/2347058558578" target="_blank" rel="noopener noreferrer" role="menuitem">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+        <div class="contact-grid">
+          <div class="reveal"><div class="facts"><div class="fact"><label>Best for</label><p>Commercial campaigns, product visuals, cinematic content, social campaigns and AI video projects.</p></div><div class="fact"><label>Typical starting point</label><p>A concept, brief, reference image, product or even just a rough idea.</p></div><div class="fact"><label>Response</label><p>Send the project details and I will review the brief and respond through email.</p></div></div></div>
+          <form class="reveal" id="contactForm">
+            <div class="form-row"><input id="name" type="text" placeholder="Your Name" autocomplete="name" required><input id="email" type="email" placeholder="Your Email" autocomplete="email" required></div>
+            <input id="project" type="text" placeholder="What are you looking to create?" required>
+            <textarea id="message" placeholder="Tell me about the project, deadline and anything important I should know." required></textarea>
+            <button class="btn btn-primary" type="submit">Send Project Inquiry</button>
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><p class="footer-copy">© 2026 Okoro Miracle Chidera. All rights reserved.</p><div class="footer-mark">Crafted with intention.</div></div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close image viewer">×</button>
+    <button class="lb-prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
+    <img class="lb-image" id="lbImage" alt="">
+    <button class="lb-next" id="lbNext" type="button" aria-label="Next image">›</button>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video preview" aria-hidden="true">
+    <div class="video-modal-box">
+      <button class="video-modal-close" id="videoModalClose" type="button" aria-label="Close video preview">×</button>
+      <video class="video-modal-player" id="videoModalPlayer" controls playsinline preload="metadata"></video>
+      <p class="video-modal-placeholder" id="videoModalText">Add your YouTube URL or direct MP4/WebM video URL to this portfolio slot to make it playable.</p>
+      <div class="video-modal-title" id="videoModalTitle"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      'use strict';
+
+      var body=document.body;
+      var progress=document.getElementById('progress');
+      var backTop=document.getElementById('backTop');
+      var menuBtn=document.getElementById('menuBtn');
+      var mobileMenu=document.getElementById('mobileMenu');
+
+      function updateScrollUI(){
+        var doc=document.documentElement;
+        var max=doc.scrollHeight-window.innerHeight;
+        var pct=max>0?(window.scrollY/max)*100:0;
+        progress.style.width=Math.max(0,Math.min(100,pct))+'%';
+        backTop.classList.toggle('show',window.scrollY>450);
+      }
+      window.addEventListener('scroll',updateScrollUI,{passive:true});
+      updateScrollUI();
+
+      menuBtn.addEventListener('click',function(){
+        var open=menuBtn.classList.toggle('open');
+        mobileMenu.classList.toggle('open',open);
+        menuBtn.setAttribute('aria-expanded',String(open));
+        menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+        body.classList.toggle('menu-open',open);
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function(link){
+        link.addEventListener('click',function(){
+          menuBtn.classList.remove('open');
+          mobileMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded','false');
+          menuBtn.setAttribute('aria-label','Open navigation');
+          body.classList.remove('menu-open');
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(function(link){
+        link.addEventListener('click',function(e){
+          var id=link.getAttribute('href');
+          if(id==='#')return;
+          var target=document.querySelector(id);
+          if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+        });
+      });
+
+      backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+      /* Reveal animation */
+      var revealItems=document.querySelectorAll('.reveal');
+      if('IntersectionObserver' in window){
+        var observer=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+          });
+        },{threshold:.08});
+        revealItems.forEach(function(item){observer.observe(item);});
+      }else{revealItems.forEach(function(item){item.classList.add('visible');});}
+
+      /* Active desktop navigation */
+      var sections=['work','videos','projects','services','about','contact'];
+      var navLinks=Array.from(document.querySelectorAll('#desktopNav a[href^="#"]'));
+      var sectionObserver=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            navLinks.forEach(function(link){link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id);});
+          }
+        });
+      },{rootMargin:'-35% 0px -55% 0px',threshold:0});
+      sections.forEach(function(id){var el=document.getElementById(id);if(el)sectionObserver.observe(el);});
+
+      /* Portfolio filtering */
+      var filters=document.querySelectorAll('.filter');
+      var cards=document.querySelectorAll('.work-card');
+      filters.forEach(function(filter){
+        filter.addEventListener('click',function(){
+          var value=filter.getAttribute('data-filter');
+          filters.forEach(function(f){f.classList.remove('active');f.setAttribute('aria-selected','false');});
+          filter.classList.add('active');filter.setAttribute('aria-selected','true');
+          cards.forEach(function(card){
+            var cats=(card.getAttribute('data-category')||'').split(' ');
+            var show=value==='all'||cats.indexOf(value)!==-1;
+            card.classList.toggle('is-hidden',!show);
+          });
+        });
+      });
+
+      /* Image lightbox */
+      var imageCards=Array.from(document.querySelectorAll('.work-card'));
+      var lightbox=document.getElementById('lightbox');
+      var lbImage=document.getElementById('lbImage');
+      var lbCaption=document.getElementById('lbCaption');
+      var lbIndex=0;
+      function openLightbox(index){
+        lbIndex=(index+imageCards.length)%imageCards.length;
+        var card=imageCards[lbIndex];
+        var image=card.querySelector('img');
+        var title=card.querySelector('.work-title');
+        lbImage.src=image.currentSrc||image.src;
+        lbImage.alt=image.alt||'';
+        lbCaption.textContent=title?title.textContent:'';
+        lightbox.classList.add('open');
+        body.classList.add('menu-open');
+      }
+      function closeLightbox(){lightbox.classList.remove('open');body.classList.remove('menu-open');}
+      function nextImage(dir){openLightbox(lbIndex+dir);}
+      imageCards.forEach(function(card,index){
+        card.addEventListener('click',function(){openLightbox(index);});
+        card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(index);}});
+      });
+      document.getElementById('lbClose').addEventListener('click',closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click',function(){nextImage(-1);});
+      document.getElementById('lbNext').addEventListener('click',function(){nextImage(1);});
+
+      /* Video category filtering */
+      var videoFilters=document.querySelectorAll('.video-filter');
+      var videoSections=document.querySelectorAll('[data-video-category-section]');
+      videoFilters.forEach(function(filter){
+        filter.addEventListener('click',function(){
+          var value=filter.getAttribute('data-video-filter');
+          videoFilters.forEach(function(f){f.classList.remove('active');f.setAttribute('aria-selected','false');});
+          filter.classList.add('active');filter.setAttribute('aria-selected','true');
+          videoSections.forEach(function(section){
+            var show=value==='all'||section.getAttribute('data-video-category-section')===value;
+            section.classList.toggle('is-hidden',!show);
+          });
+        });
+      });
+
+      /* ============================================================
+         URL RESOLUTION LAYER
+         ============================================================ */
+
+      var urlResolver = {
+
+        classify: function(url) {
+          if (!url || typeof url !== 'string') return { type: 'unknown', error: 'No URL provided' };
+          var trimmed = url.trim();
+          if (!trimmed) return { type: 'unknown', error: 'URL is empty' };
+          var lower = trimmed.toLowerCase();
+
+          // YouTube
+          if (lower.indexOf('youtube.com/watch?v=') !== -1 ||
+              lower.indexOf('youtube.com/embed/') !== -1 ||
+              lower.indexOf('youtube.com/shorts/') !== -1 ||
+              lower.indexOf('youtu.be/') !== -1) {
+            return { type: 'youtube', url: trimmed };
+          }
+
+          // Google Drive (for images)
+          if (lower.indexOf('drive.google.com/') !== -1) {
+            var id = null;
+            var m = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (m && m[1]) id = m[1];
+            if (id) {
+              return { type: 'googledrive', fileId: id, original: trimmed };
+            }
+            return { type: 'googledrive', error: 'Could not extract file ID from Google Drive URL', original: trimmed };
+          }
+
+          var directVideo = /\.(mp4|webm|ogg|mov|avi|mkv|m4v|3gp|wmv|flv)(\?.*)?$/i.test(trimmed);
+          if (directVideo) {
+            return { type: 'direct-video', url: trimmed };
+          }
+
+          return { type: 'unknown', error: 'Unrecognized URL format', url: trimmed };
+        },
+
+        resolve: function(url) {
+          var classification = this.classify(url);
+          if (classification.error) {
+            return { success: false, error: classification.error, type: classification.type };
+          }
+          switch (classification.type) {
+            case 'youtube':
+              return this._resolveYouTube(classification.url);
+            case 'googledrive':
+              return this._resolveGoogleDrive(classification);
+            case 'direct-video':
+              return { success: true, url: classification.url, type: classification.type };
+            default:
+              return { success: false, error: classification.error || 'Unable to resolve this URL', type: 'unknown' };
+          }
+        },
+
+        _resolveYouTube: function(url) {
+          var videoId = null;
+          var lower = url.toLowerCase();
+
+          if (lower.indexOf('youtube.com/watch?v=') !== -1) {
+            var m = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+            if (m && m[1]) videoId = m[1];
+          } else if (lower.indexOf('youtube.com/embed/') !== -1) {
+            var m2 = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+            if (m2 && m2[1]) videoId = m2[1];
+          } else if (lower.indexOf('youtube.com/shorts/') !== -1) {
+            var m3 = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+            if (m3 && m3[1]) videoId = m3[1];
+          } else if (lower.indexOf('youtu.be/') !== -1) {
+            var m4 = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+            if (m4 && m4[1]) videoId = m4[1];
+          }
+
+          if (videoId) {
+            var embedUrl = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+            return { success: true, url: embedUrl, type: 'youtube', videoId: videoId };
+          }
+
+          return { success: false, error: 'Could not extract a valid YouTube video ID from the URL', type: 'youtube' };
+        },
+
+        _resolveGoogleDrive: function(classification) {
+          var fileId = classification.fileId;
+          if (!fileId) {
+            return { success: false, error: classification.error || 'Google Drive URL missing file ID', type: 'googledrive' };
+          }
+          var directUrl = 'https://drive.google.com/uc?export=view&id=' + fileId;
+          return { success: true, url: directUrl, type: 'googledrive', fileId: fileId };
+        }
+      };
+
+      /* ============================================================
+         AUTO-FETCH YOUTUBE THUMBNAILS ON PAGE LOAD
+         ============================================================ */
+      document.querySelectorAll('.video-thumb').forEach(function(thumb) {
+        var src = thumb.getAttribute('data-video-src');
+        if (src) {
+          var resolved = urlResolver.resolve(src);
+          if (resolved.success && resolved.type === 'youtube' && resolved.videoId) {
+            var img = thumb.querySelector('img');
+            if (img) {
+              var videoId = resolved.videoId;
+              var hdThumb = 'https://img.youtube.com/vi/' + videoId + '/maxresdefault.jpg';
+              var fallbackThumb = 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg';
+              
+              // We check if the HD thumbnail exists. If YouTube returns its tiny 120px gray placeholder,
+              // we switch to the standard definition thumbnail (which works 100% of the time).
+              var tempImage = new Image();
+              tempImage.onload = function() {
+                if (tempImage.width === 120) {
+                  img.src = fallbackThumb;
+                } else {
+                  img.src = hdThumb;
+                }
+              };
+              tempImage.src = hdThumb;
+            }
+          }
+        }
+      });
+
+      /* ============================================================
+         VIDEO MODAL LOGIC
+         ============================================================ */
+
+      var videoModal = document.getElementById('videoModal');
+      var videoModalPlayer = document.getElementById('videoModalPlayer');
+      var videoModalText = document.getElementById('videoModalText');
+      var videoModalTitle = document.getElementById('videoModalTitle');
+      var videoModalBox = document.querySelector('.video-modal-box');
+
+      function openVideo(item){
+        var src = (item.getAttribute('data-video-src') || '').trim();
+        var title = item.getAttribute('data-video-title') || 'Portfolio Video';
+        videoModalTitle.textContent = title;
+        videoModalText.style.display = 'none';
+        videoModalPlayer.style.display = 'block';
+        videoModalPlayer.pause();
+        videoModalPlayer.removeAttribute('src');
+        videoModalPlayer.load();
+
+        // Clear any existing YouTube iframe
+        var existingIframe = videoModalBox.querySelector('iframe.video-modal-iframe');
+        if (existingIframe) existingIframe.remove();
+
+        // Check if the slot is still a placeholder
+        if (!src || /^YOUR_[A-Z0-9_]+\.(mp4|webm)$/i.test(src) || src.indexOf('YOUR_VIDEO') === 0) {
+          videoModalPlayer.style.display = 'none';
+          videoModalText.style.display = 'block';
+          videoModalText.textContent = 'This video slot is ready. Replace data-video-src on this card with a YouTube URL or direct .mp4/.webm URL, then click the card to play it.';
+        } else {
+          // FOOLPROOF YOUTUBE REGEX
+          var ytMatch = src.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+          
+          if (ytMatch && ytMatch[1]) {
+            videoModalPlayer.style.display = 'none';
+            var iframe = document.createElement('iframe');
+            iframe.className = 'video-modal-player video-modal-iframe';
+            iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            iframe.src = 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=1&rel=0';
+            videoModalBox.appendChild(iframe);
+          } 
+          else if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(src)) {
+            videoModalPlayer.style.display = 'block';
+            videoModalPlayer.src = src;
+            videoModalPlayer.load();
+            videoModalPlayer.play().catch(function(){});
+          } 
+          else {
+            videoModalPlayer.style.display = 'none';
+            videoModalText.style.display = 'block';
+            videoModalText.textContent = '⚠ Unsupported URL format. Please use a valid YouTube link or direct MP4/WebM URL.';
+          }
+        }
+
+        videoModal.classList.add('open');
+        videoModal.setAttribute('aria-hidden', 'false');
+        body.classList.add('menu-open');
+      }
+
+      document.querySelectorAll('.video-thumb').forEach(function(item){
+        item.addEventListener('click', function(){ openVideo(item); });
+        item.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openVideo(item); }
+        });
+      });
+
+      function closeVideo(){
+        videoModalPlayer.pause();
+        videoModalPlayer.removeAttribute('src');
+        videoModalPlayer.load();
+        var existingIframe = videoModalBox.querySelector('iframe.video-modal-iframe');
+        if (existingIframe) existingIframe.remove();
+        videoModal.classList.remove('open');
+        videoModal.setAttribute('aria-hidden', 'true');
+        body.classList.remove('menu-open');
+      }
+      
+      document.getElementById('videoModalClose').addEventListener('click', closeVideo);
+      videoModal.addEventListener('click', function(e){ if(e.target === videoModal) closeVideo(); });
+
+      /* Contact dropdown toggle */
+      var contactDropdown = document.getElementById('contactDropdown');
+      if (contactDropdown) {
+        var toggleBtn = contactDropdown.querySelector('.contact-dropdown-btn');
+        toggleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var active = contactDropdown.classList.toggle('active');
+          toggleBtn.setAttribute('aria-expanded', String(active));
+        });
+        document.addEventListener('click', function(e) {
+          if (!contactDropdown.contains(e.target)) {
+            contactDropdown.classList.remove('active');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      /* Contact form: opens the user's email client. No backend required. */
+      document.getElementById('contactForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var name=document.getElementById('name').value.trim();
+        var email=document.getElementById('email').value.trim();
+        var project=document.getElementById('project').value.trim();
+        var message=document.getElementById('message').value.trim();
+        var subject='Portfolio Project Inquiry — '+project;
+        var bodyText='Name: '+name+'\nEmail: '+email+'\nProject: '+project+'\n\nMessage:\n'+message;
+        window.location.href='mailto:piodex75@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(bodyText);
+        var status=document.getElementById('formStatus');
+        status.textContent='Your email app should open now. If it does not, email piodex75@gmail.com directly.';
+        status.classList.add('show');
+      });
+
+      /* Keyboard controls */
+      document.addEventListener('keydown', function(e){
+        if(lightbox.classList.contains('open')){
+          if(e.key === 'Escape') closeLightbox();
+          if(e.key === 'ArrowLeft') nextImage(-1);
+          if(e.key === 'ArrowRight') nextImage(1);
+        }
+        if(videoModal.classList.contains('open') && e.key === 'Escape') closeVideo();
+      });
+
+      /* Close mobile menu when switching back to desktop */
+      window.addEventListener('resize', function(){
+        if(window.innerWidth > 760){
+          menuBtn.classList.remove('open');
+          mobileMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded','false');
+          body.classList.remove('menu-open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
